@@ -1,0 +1,26 @@
+{%- comment -%}
+  data-collection="readingbook" is on <html>, not on <body> or a wrapper:
+  tokens.css hangs --accent, --font-body, --body-size, --body-leading and
+  --measure off that attribute, and main.css reads them on `body`, which only
+  works if the attribute sits on an ancestor of body.
+
+  Absent means travel. This is the one repo that sets it.
+{%- endcomment -%}
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en' }}" data-collection="readingbook">
+<head>
+  {% include head.html %}
+  {%comment%} Site-only CSS, for the few things reading.css does not cover.
+     It lives here and not in head.html to match how arrive-ready does it. {%endcomment%}
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the guide</a>
+  {% include nav.html %}
+  <main id="main">
+    {{ content }}
+  </main>
+  {% include footer.html %}
+  <script src="{{ '/assets/js/theme.js' | relative_url }}" defer></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+title: Some Assembly Required
+tagline: Tools Included. BYO Will.
+# jekyll-seo-tag reads `author` for the byline and, together with `logo`,
+# builds the JSON-LD publisher block. No real names anywhere: everything is
+# credited to BoundlessDuo.
+author: TheBoundlessDuo
+logo: /assets/img/boundlessduo-avatar-night-256.jpg
+description: >-
+  A relationship guide for couples, by a couple. 25 principles — built and
+  practised in a real marriage — for the daily work of staying close, staying
+  kind, and staying a team. Not therapy. Not clinical advice.
+
+# Served as a PROJECT site, same as arrive-ready:
+#   theboundlessduo.github.io/some-assembly-required/
+# If this ever takes its own domain: add a CNAME file, set url to the domain
+# and clear baseurl to "".
+url: "https://theboundlessduo.github.io"
+baseurl: "/some-assembly-required"
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/img/og-night-1200x630.jpg
+
+# GitHub Pages only loads plugins named HERE. The Gemfile's :jekyll_plugins
+# group works for a local `bundle exec jekyll build` and nothing else.
+plugins:
+  - jekyll-sitemap
+  - jekyll-seo-tag
+
+lang: en-GB
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  smart_quotes: ["apos", "apos", "quot", "quot"]
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - CLAUDE.md
+  - WORKBOOK.md
+  - vendor
+  - scripts

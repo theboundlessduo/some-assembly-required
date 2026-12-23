@@ -1,0 +1,16 @@
+---
+layout: default
+---
+{%comment%}
+  The .essay-body wrapper is load-bearing, not cosmetic. See site/APPLYING.md
+  §2.1 in the brand repo: the title, dateline and standfirst are paragraphs
+  too, so reading.css's running-text rules are scoped to .essay-body rather
+  than to .essay. Drop the wrapper and the opening initial floats off the
+  dateline while the standfirst picks up the paragraph indent.
+{%endcomment%}
+<article class="essay">
+  <h1 class="essay-title">{{ page.title }}</h1>
+  {% if page.dateline %}<p class="essay-dateline">{{ page.dateline }}</p>{% endif %}
+  {% if page.standfirst %}<p class="essay-standfirst">{{ page.standfirst }}</p>{% endif %}
+  <div class="essay-body">{{ content }}</div>
+</article>

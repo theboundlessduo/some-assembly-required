@@ -1,9 +1,12 @@
-# Some Assembly Required
-
-### *Tools Included. BYO Will.*
-
-**A guide for couples, by a couple.**
-
+---
+layout: essay
+title: Some Assembly Required
+dateline: >-
+  Tools Included. BYO Will. · A guide for couples, by a couple ·
+  About twenty-five minutes
+standfirst: >-
+  25 principles, built and practised in a real marriage, for the daily work of
+  staying close, staying kind, and staying a team.
 ---
 
 ## Author's Note

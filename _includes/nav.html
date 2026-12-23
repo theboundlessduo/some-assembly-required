@@ -1,0 +1,18 @@
+<header class="masthead">
+  <a class="wordmark" href="{{ '/' | relative_url }}">
+    <img class="mark" src="{{ '/assets/img/boundlessduo-avatar-night-256.jpg' | relative_url }}"
+         alt="" width="256" height="256" aria-hidden="true">
+    {{ site.title }}
+  </a>
+  {%comment%} No nav links. There is one page. A row of links to anchors on
+     the page you are already reading is furniture, and the guide's own
+     headings do that job where the reader actually is. {%endcomment%}
+  {%comment%} Both labels ship; main.css shows the one matching data-theme,
+     which head.html sets before paint. See site/APPLYING.md in the brand repo.
+     aria-label is the accessible name and overrides the text, so theme.js
+     keeps it in step - a frame of staleness there is invisible, because
+     assistive tech reads the name on focus, long after the script runs. {%endcomment%}
+  <button class="theme-toggle" type="button" aria-label="Switch to the dark theme">
+    <span class="on-light">Dark</span><span class="on-dark">Light</span>
+  </button>
+</header>

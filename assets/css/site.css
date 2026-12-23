@@ -1,0 +1,172 @@
+/* Some Assembly Required — site-only additions that are NOT part of the
+   BoundlessDuo design system. tokens.css, main.css and reading.css are
+   synced from the brand repo (scripts/sync-brand.sh) and must never be
+   hand-edited; everything here layers on top of them.
+
+   Loaded from _layouts/default.html, not _includes/head.html, matching how
+   arrive-ready does it.
+
+   No raw hex and no raw pixel value, per site/APPLYING.md §4. Hairline
+   borders are 1px/2px, matching main.css — there is no token for a hairline.
+
+   Everything here is scoped the same way reading.css is, so none of it can
+   leak if these files are ever linked from a travel page. */
+
+/* ---------- the mark ---------- */
+
+/* main.css styles .wordmark but not the image inside it: a bare 256px square
+   in the masthead. Same two rules arrive-ready carries, for the same reason. */
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.mark {
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 auto;
+  border-radius: var(--radius-circle);
+}
+
+/* Footer: the mark on the left, the credit ranged right against it. */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  flex-wrap: wrap;
+}
+
+.footer-mark {
+  width: 4rem;
+  height: 4rem;
+  flex: 0 0 auto;
+  margin: 0;
+  border-radius: var(--radius-circle);
+}
+
+.footer-text {
+  margin-left: auto;
+  text-align: right;
+}
+
+.footer-text p { margin-left: auto; }
+
+/* ---------- lists inside the essay ---------- */
+
+/* reading.css styles paragraphs, headings, rules, quotes and figures, and
+   stops there — it was written for essays, and this guide is the first
+   readingbook page with bulleted lists in it.
+
+   A list is not running prose, so it takes none of the paragraph treatment:
+   no indent (the bullet already marks the item), and no justification (the
+   items are short enough that justifying them opens rivers immediately).
+   What it does take is the air a list needs to read as a list, which the
+   zero-margin paragraph rule above it does not provide. */
+
+[data-collection="readingbook"] .essay-body ul,
+[data-collection="readingbook"] .essay-body ol {
+  margin: var(--space-4) 0;
+  padding-left: var(--space-5);
+}
+
+[data-collection="readingbook"] .essay-body li {
+  margin-bottom: var(--space-2);
+  text-indent: 0;
+  text-align: left;
+}
+
+[data-collection="readingbook"] .essay-body li > p { text-indent: 0; text-align: left; }
+
+/* ---------- the quick reference table ---------- */
+
+/* Part Six is a cheat sheet, and a cheat sheet is the one thing in here that
+   genuinely is a timetable. reading.css has no table rules at all, so without
+   this it renders as browser default: 19px Fraunces, no rules, no alignment.
+
+   Set in the sans face and smaller than the prose, deliberately. It is the
+   only part of the guide you are meant to scan rather than read, and the
+   change of face is what says so. Numbers are tabular so the pointer column
+   lines up. */
+
+[data-collection="readingbook"] .essay-body table {
+  width: 100%;
+  margin: var(--space-6) 0;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+
+/* Caps here are legitimate: site/APPLYING.md allows them for table column
+   headers, which is exactly what these two are. */
+[data-collection="readingbook"] .essay-body th {
+  padding: var(--space-2) var(--space-3) var(--space-2) 0;
+  border-bottom: 2px solid var(--ink);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+[data-collection="readingbook"] .essay-body td {
+  padding: var(--space-2) var(--space-3) var(--space-2) 0;
+  border-bottom: 1px solid var(--border);
+  vertical-align: baseline;
+}
+
+/* The number column stays narrow and out of the way of the pointer text. */
+[data-collection="readingbook"] .essay-body td:first-child,
+[data-collection="readingbook"] .essay-body th:first-child {
+  width: 3ch;
+  color: var(--ink-muted);
+}
+
+/* The group rows — Always-On, Rotate Daily, Periodic — are a bold cell in a
+   row whose number column is blank. They are headings inside the table, so
+   they take the accent and the air a heading takes.
+
+   Matched on `td strong` rather than `td:first-child:empty + td strong`:
+   kramdown renders a `| |` cell as `<td> </td>`, a single space, so :empty
+   never matches it. Bold appears nowhere else in this table — if it ever
+   does, the fix is a class in the markdown, not a cleverer selector.
+
+   :has drops the hairline beneath the label, which would otherwise read as
+   the end of the previous group rather than the start of this one. Where
+   :has is unsupported the hairline simply stays, which is survivable. */
+[data-collection="readingbook"] .essay-body tr:has(td strong) td { border-bottom: 0; }
+
+[data-collection="readingbook"] .essay-body td strong {
+  display: inline-block;
+  margin-top: var(--space-4);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* On a phone the measure is already narrow. The table has no fixed widths
+   beyond the 3ch number column, so it reflows rather than overflowing; a
+   step down in size is enough to keep the pointer text off three lines. */
+@media (max-width: 30rem) {
+  [data-collection="readingbook"] .essay-body table { font-size: 0.875rem; }
+}
+
+/* ---------- the closing line ---------- */
+
+/* The last line of the Epilogue is a dedication, not prose. It sits after the
+   final asterism and wants to be centred and unindented rather than picking
+   up the paragraph indent and the justification. */
+[data-collection="readingbook"] .essay-body > p:last-child {
+  margin-top: var(--space-6);
+  text-indent: 0;
+  text-align: center;
+  color: var(--ink-muted);
+}

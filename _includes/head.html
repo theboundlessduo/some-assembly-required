@@ -1,0 +1,73 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- Theme before paint, so there is no flash of the wrong one. -->
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('bd-theme'); } catch (e) {}
+    var dark = saved ? saved === 'dark'
+      : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  })();
+</script>
+
+{% comment %}
+  Hand-pasted from the brand repo's site/head.html, NOT synced - scripts/
+  sync-brand.sh deliberately leaves this file alone so local edits survive.
+
+  Fraunces for display, Inter for body. JetBrains Mono is deliberately NOT
+  loaded: --font-mono falls back to the system mono stack, which is
+  indistinguishable at the sizes we use it and saves a webfont request.
+
+  This repo needs the font link more than the travel site does. In the
+  readingbook collection Fraunces is the BODY face, not just display
+  (--font-body: var(--font-display) in tokens.css), so a missing link drops
+  5,000 words of running text onto the Georgia fallback rather than just the
+  headings.
+
+  The ital axis IS loaded, and is not optional. Fraunces italic sets every
+  quote in the essay - and this guide is full of them: the Author's Note, the
+  self-talk lines inside the pointers, the Epilogue. Without the axis the
+  browser fakes it by slanting the roman, which in a serif this soft looks
+  like a rendering fault rather than an italic.
+{% endcomment %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+{% comment %}
+  Order matters. reading.css loads THIRD, after main.css. Every rule in it is
+  scoped to [data-collection="readingbook"], which _layouts/default.html sets
+  on <html>, so it cannot reach anything else - but it does have to win
+  against main.css's body rules.
+
+  relative_url, not an absolute path: this is a project site at
+  /some-assembly-required/, so "/assets/css/..." would resolve to the org
+  root, which publishes nothing. The three files are synced into this repo by
+  scripts/sync-brand.sh.
+{% endcomment %}
+<link rel="stylesheet" href="{{ '/assets/css/tokens.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/reading.css' | relative_url }}">
+
+<link rel="icon" href="{{ '/assets/img/favicon-32.png' | relative_url }}" sizes="32x32">
+<link rel="icon" href="{{ '/assets/img/boundlessduo-mark.svg' | relative_url }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ '/assets/img/apple-touch-icon-180.png' | relative_url }}">
+
+{% comment %}
+  The <title> stays hand-rolled: jekyll-seo-tag hardcodes " | " as its
+  separator (TITLE_SEPARATOR in the gem, not configurable), and the house
+  style is an em dash. `title=false` tells it to skip the tag it would emit
+  and leave everything else - description, canonical, Open Graph, Twitter
+  card, JSON-LD - to the plugin.
+
+  The `!= site.title` guard is this repo's own: the guide IS the site, so the
+  home page's title equals site.title and the brand version of this line
+  emitted "Some Assembly Required — Some Assembly Required".
+
+  The social image is set site-wide through `defaults`, NOT a top-level
+  `image:` key - seo-tag reads page.image and ignores site.image.
+{% endcomment %}
+<title>{% if page.title and page.title != site.title %}{{ page.title }} — {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
+{% seo title=false %}
